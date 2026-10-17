@@ -67,7 +67,11 @@
   <link rel="alternate" type="text/plain" href="{{ "llms-full.txt" | relURL }}"
     title="{{ .Site.Title }} Full LLM Guide" />
 
-  {{ if .Param "math" }}
+  {{ if .Param "katex" }}
+  {{- /* Math is rendered at build time (render-passthrough.html); only the stylesheet is needed. */}}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css"
+    integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+  {{ else if .Param "math" }}
   {{ partialCached "math.html" . }}
   {{ end }}
 

@@ -19,7 +19,7 @@ image: recursive_complexity.webp
 layout: blog-post
 toc: true
 params:
-  math: true
+  katex: true
 publish_section: artifacts
 ---
 

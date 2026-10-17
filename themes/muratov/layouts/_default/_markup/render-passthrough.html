@@ -1,0 +1,19 @@
+{{- /*
+  LaTeX between \( \) (inline) or \[ \] / $$ $$ (block), via Goldmark passthrough.
+  Posts with `katex: true` render it to HTML at build time with KaTeX (no math
+  JavaScript shipped; baseof.html adds the KaTeX stylesheet). Every other post
+  gets the delimiters back unchanged so MathJax renders them in the browser.
+*/ -}}
+{{- if .Page.Param "katex" -}}
+  {{- $opts := dict "output" "html" "displayMode" (eq .Type "block") "throwOnError" true -}}
+  {{- with try (transform.ToMath .Inner $opts) -}}
+    {{- with .Err -}}
+      {{- errorf "KaTeX failed on %q in %s: %s" $.Inner $.Page.File.Path . -}}
+    {{- else -}}
+      {{- .Value -}}
+      {{- $.Page.Store.Set "hasKatex" true -}}
+    {{- end -}}
+  {{- end -}}
+{{- else -}}
+  {{- if eq .Type "block" -}}\[{{ .Inner }}\]{{- else -}}\({{ .Inner }}\){{- end -}}
+{{- end -}}
