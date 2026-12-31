@@ -13,8 +13,7 @@ categories:
   - web
 tags:
   - hugo
-draft: false
-pinned: true
+draft: true
 image: blog_structure.png
 layout: blog-post
 toc: true

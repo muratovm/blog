@@ -26,11 +26,14 @@
         Artifacts
       </a>
     </li>
+    {{- /* Hidden until at least one walkthrough is published. */}}
+    {{ if where (where site.RegularPages "Section" "blog") "Type" "walkthrough" }}
     <li>
       <a href="{{ relURL "blog/walkthroughs/" }}" title="Walkthroughs" aria-label="Walkthroughs" {{ if $isWalkthroughsActive }}class="current" aria-current="page"{{ end }}>
         Walkthroughs
       </a>
     </li>
+    {{ end }}
     <li>
       <a href="{{ relURL "search/" }}" title="Search" aria-label="Search" {{ if $isSearchActive }}class="current" aria-current="page"{{ end }}>
         Search

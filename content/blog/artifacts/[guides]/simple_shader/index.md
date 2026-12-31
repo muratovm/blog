@@ -12,7 +12,6 @@ categories:
     - graphics
 tags:
 draft: false
-pinned: true
 image: simple_shader.png
 layout: blog-post
 toc: true

@@ -7,7 +7,7 @@ now_title: "In Progress"
 now_focus: "Restructuring the blog for clearer navigation and long-term article organization."
 now_eta: "February 11, 2026"
 start_here:
-  - "how-this-blog-works"
+  - "calculator-tool-call"
   - "solving-recursive-complexity"
-  - "intro-image-watermarking"
+  - "toy-car-ml"
 ---

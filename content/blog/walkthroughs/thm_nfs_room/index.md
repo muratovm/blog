@@ -21,7 +21,7 @@ tags:
 series:
   - Network Services 2 Room
 series_order: 1
-draft: false
+draft: true
 image: nfs_exploitation.png
 layout: blog-post
 toc: true

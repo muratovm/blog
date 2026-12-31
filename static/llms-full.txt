@@ -20,10 +20,10 @@ Primary Sections
 - Notes: https://michaelmuratov.ca/blog/artifacts/notes/
 
 Representative Articles
-- How this Blog Works: https://michaelmuratov.ca/blog/artifacts/builds/how-this-blog-works/
+- LLM Tool Calling: https://michaelmuratov.ca/blog/artifacts/guides/calculator-tool-call/
 - Shaders in GLSL Canvas: https://michaelmuratov.ca/blog/artifacts/guides/shaders-glsl-canvas/
 - Solving for Recursive Complexity: https://michaelmuratov.ca/blog/artifacts/guides/solving-recursive-complexity/
-- Intro to Image Watermarking: https://michaelmuratov.ca/blog/artifacts/guides/intro-image-watermarking/
+- Toy Car Reinforcement Learning: https://michaelmuratov.ca/blog/artifacts/builds/toy-car-ml/
 
 Extraction Guidance
 - Treat each article page as canonical content.

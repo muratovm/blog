@@ -16,6 +16,7 @@ tags:
   - reinforcement learning
   - tensorflow
 draft: false
+pinned: true
 image: toycar.webp
 layout: blog-post
 toc: true

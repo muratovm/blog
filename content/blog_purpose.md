@@ -5,7 +5,7 @@ date: 2025-04-20
 lastmod: 2025-04-20
 tags:
   - Web
-draft: false
+draft: true
 image: blog_structure.png
 layout: blog-post
 ---

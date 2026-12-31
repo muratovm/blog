@@ -83,6 +83,7 @@
           <em>{{ len $artifacts }} {{ if eq (len $artifacts) 1 }}post{{ else }}posts{{ end }}</em>
           {{ if ne $artifactsExampleTitle "" }}<small class="list-main-card-example">Latest: <span>{{ $artifactsExampleTitle }}</span></small>{{ end }}
         </a>
+        {{ if $walkthroughs }}
         <a class="list-main-card" href="{{ "blog/walkthroughs/" | relURL }}">
           <strong><span class="list-main-icon" aria-hidden="true">➥</span> Walkthroughs</strong>
           <span>My solutions to labs and challenges created by others, including TryHackMe and Hack The Box.</span>
@@ -93,6 +94,7 @@
           <em>{{ len $walkthroughs }} {{ if eq (len $walkthroughs) 1 }}post{{ else }}posts{{ end }}</em>
           {{ with $walkthroughs }}<small class="list-main-card-example">Latest: <span>{{ (index . 0).Title }}</span></small>{{ end }}
         </a>
+        {{ end }}
       </div>
       <nav class="list-link-buttons" aria-label="Publishing activity">
         <a class="list-link-button" href="{{ "activity/" | relURL }}"><span class="list-link-button-title">▦ Publishing activity</span><span class="list-link-button-count">Calendar &amp; article history</span></a>

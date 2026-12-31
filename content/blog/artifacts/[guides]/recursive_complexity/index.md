@@ -15,6 +15,7 @@ tags:
     - recursion
     - complexity
 draft: false
+pinned: true
 image: recursive_complexity.webp
 layout: blog-post
 toc: true

@@ -14,8 +14,7 @@ categories:
 tags:
   - watermarking
   - steganography
-draft: false
-pinned: true
+draft: true
 image: watermark_intro.png
 layout: blog-post
 toc: true

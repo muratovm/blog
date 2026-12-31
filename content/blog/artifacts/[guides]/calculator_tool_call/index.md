@@ -6,7 +6,7 @@ description: Simple and effective tool call example
 feature_subtitle: A practical, end-to-end example
 feature_summary: A hands-on walkthrough of how to give language models access to external tools. We build a simple calculator tool, wire it up with function calling, and explore how to use it to solve math problems.
 date: 2026-07-11
-lastmod: 2026-11-17
+lastmod: 2026-12-31
 slug: calculator-tool-call
 aliases:
   - /blog/guides/calculator-tool-call/
@@ -15,6 +15,7 @@ categories:
 tags:
   - python
 draft: false
+pinned: true
 image: calculator_tool_call_header.png
 layout: blog-post
 toc: true
@@ -205,7 +206,7 @@ Here are the results for the linear distribution of input data using the `gpt4.1
 
 {{< img src="tool_call_statistics.png" width="800" height="400" caption="generate_graph.py">}}
 
-The mini model performed reasonably on its own, getting a 77.2% accuracy without any tool calling. However with tool calling this number shot up to 99.4% with the only errors coming from the model confusing a negative operator as belonging to the operator itself as well as the second number.
+The mini model performed reasonably on its own, getting a 78.2% accuracy without any tool calling. However with tool calling this number shot up to 99.8% with the only errors coming from the model confusing a negative operator as belonging to the operator itself as well as the second number.
 
 The results are also temporarily available at this [**website**](https://arithmetic-model-test-results.kalatostack.chatgpt.site).
 

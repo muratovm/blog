@@ -20,7 +20,7 @@ tags:
 series:
   - Network Services 2 Room
 series_order: 3
-draft: false
+draft: true
 image: mysql_exploitation.png
 layout: blog-post
 toc: true

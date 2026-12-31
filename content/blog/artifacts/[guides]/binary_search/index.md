@@ -14,7 +14,7 @@ tags:
   - python
   - trees
   - recursion
-draft: false
+draft: true
 image: binary_search.png
 layout: blog-post
 toc: true
