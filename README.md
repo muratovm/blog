@@ -7,11 +7,11 @@ This site is a Hugo blog (`hugo v0.155+`) using the local theme at `themes/murat
 
 It is set up for:
 - Weekly publishing from final-location drafts (`content/blog/**/index.md` with `draft: true`)
-- A story/artifact-first publishing model
-- A transition-ready content model for narrative `Stories` and raw `Artifacts`
+- A publishing model with separate Stories, Artifacts, and Walkthroughs
+- Separate accounting for original work (`Artifacts`) and solutions to others’ labs (`Walkthroughs`)
 - Nested artifact lanes (`Builds`, `Guides`, `Notes`) under `Artifacts`
 - A custom homepage layout with pinned posts, recent activity, and recently updated content
-- A custom `/blog/` hub page focused on `Stories` and `Artifacts`
+- A custom `/blog/` hub page focused on `Stories`, `Artifacts`, and `Walkthroughs`
 - Machine-readable outputs for feeds and LLM ingestion (`index.json`, `llms.txt`)
 - A machine-readable project status endpoint sourced from homepage front matter and momentum stats (`/status.json`)
 
@@ -58,6 +58,7 @@ Local server is pinned to:
 ## Article Workflow
 - Create draft bundle: `npm run new:article -- <slug>`
 - Create story draft bundle: `npm run new:story -- <slug>`
+- Create walkthrough draft bundle: `npm run new:walkthrough -- --platform thm <slug>` (use `htb` for Hack The Box)
 - Create artifact draft bundle: `npm run new:artifact -- <slug>`
 - Publish draft: `npm run publish:article -- <draft-slug-or-path>`
 - Validate published posts: `npm run check:posts`
@@ -76,6 +77,10 @@ Local server is pinned to:
   - `content/blog/artifacts/[builds]/` -> `/blog/artifacts/builds/`
   - `content/blog/artifacts/[guides]/` -> `/blog/artifacts/guides/`
   - `content/blog/artifacts/[notes]/` -> `/blog/artifacts/notes/`
+- `content/blog/walkthroughs/`
+  - TryHackMe and Hack The Box lab walkthroughs, separate from original artifacts
+  - `type: walkthrough`, `publish_section: walkthroughs`, and `platform: thm` or `platform: htb`
+  - Public section: `/blog/walkthroughs/`; former artifact URLs redirect to the moved articles
 - `content/drafts/`
   - Scratch or parked draft bundles only
   - Any `index.md` in this section must explicitly set `draft: true`
@@ -89,8 +94,9 @@ Local server is pinned to:
 
 Transition model:
 - `kind: story` drafts publish to `content/blog/stories/` by default
+- `type: walkthrough` drafts publish to `content/blog/walkthroughs/`
 - `kind: artifact` drafts publish to `content/blog/artifacts/`
-- `publish_section` front matter controls final destination (`stories`, `artifacts`, or legacy `blog`)
+- `publish_section` front matter controls final destination (`stories`, `artifacts`, `walkthroughs`, or legacy `blog`)
 - Legacy top-level section URLs still resolve via aliases:
   - `/blog/builds/` -> `/blog/artifacts/builds/`
   - `/blog/guides/` -> `/blog/artifacts/guides/`
@@ -150,7 +156,8 @@ Transition model:
 - `content/blog/**/post-slug/`
   - Preferred location for post-specific banner images in leaf bundles
   - Example: `content/blog/stories/my-story/index.md` with `image = "banner.webp"` and `content/blog/stories/my-story/banner.webp`
-  - Banner lookup order is page-local image, shared `assets/banners/` image, then `assets/banners/default.png`
+  - Omit `image` or set `image = ""` for an article without a banner. Cards and social previews can still use the shared default image.
+  - When an image is specified, banner lookup order is page-local image, shared `assets/banners/` image, then `assets/banners/default.png`
 - `static/img/`
   - Static image files copied as-is
 - `static/js/script.js`
@@ -216,7 +223,7 @@ Important endpoints:
 - `/index.xml` (RSS)
 - `/index.json` (site JSON index)
 - `/blog/index.json` (blog section JSON index)
-- `/status.json` (current project status and momentum stats for external services)
+- `/status.json` (current project status and momentum stats; `story_posts`, `artifact_posts`, and `walkthrough_posts` count each lane separately)
 - `/llms.txt`
 - `/llms-full.txt`
 
@@ -253,3 +260,15 @@ Notable settings:
 - `themes/` contains the active theme source; most UI edits happen there.
 - `public/` is generated output and should not be edited manually.
 - Draft/publish scripts enforce front matter and asset sanity checks before publishing.
+
+## Publishing Activity
+
+- `/activity/` shows a GitHub-style publication calendar and dated article links. The default is the last 12 months, with calendar years also available.
+- Counts include published articles across Stories, Artifacts, and Walkthroughs. They use `publishDate` when set, otherwise `date`; edits do not add activity.
+- Content filters (All, Stories, Artifacts, Walkthroughs) update calendar counts, article lists, and the summary together. Share a filtered view using `?type=walkthrough#publishing-2024`, for example.
+- The summary shows articles and publishing days in the current calendar year, plus the latest article date across all years, for the selected content type.
+- The rolling calendar advances to today in the America/Toronto time zone when loaded, when a tab regains focus, and while left open overnight; it does not need a daily rebuild. Article content still updates on site builds.
+- Hugo rebuilds the calendar from article front matter. Drafts and future publications are excluded.
+- Templates: `layouts/activity/list.html` and `layouts/partials/publishing_year.html`.
+- Interaction: `static/js/publishing-activity.js`. Without JavaScript, every year and its article list remain readable.
+- Linked from the blog hub and homepage footer.

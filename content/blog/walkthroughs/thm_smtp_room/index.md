@@ -1,12 +1,13 @@
 ---
-type: artifact
-artifact_type: guide
+type: walkthrough
+platform: thm
 title: TryHackMe - SMTP
 description: Network Services 2 Room
 date: 2024-10-17
 lastmod: 2024-10-17
 slug: thm-smtp-room
 aliases:
+  - /blog/artifacts/guides/thm-smtp-room/
   - /blog/guides/thm-smtp-room/
   - /blog/guides/security/tryhackme/thm-smtp-room/
 categories:
@@ -23,7 +24,7 @@ draft: false
 image: smtp_exploitation.png
 layout: blog-post
 toc: true
-publish_section: artifacts
+publish_section: walkthroughs
 ---
 
 This is a `TryHackMe Room Writeup`

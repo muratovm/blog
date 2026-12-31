@@ -3,6 +3,7 @@
   {{- $isAboutActive := hasPrefix .RelPermalink "/about/" -}}
   {{- $isStoriesActive := hasPrefix .RelPermalink "/blog/stories/" -}}
   {{- $isArtifactsActive := hasPrefix .RelPermalink "/blog/artifacts/" -}}
+  {{- $isWalkthroughsActive := hasPrefix .RelPermalink "/blog/walkthroughs/" -}}
   {{- $isSearchActive := hasPrefix .RelPermalink "/search/" -}}
   <ul class="side-nav-list" role="list">
     <li>
@@ -26,12 +27,17 @@
       </a>
     </li>
     <li>
+      <a href="{{ relURL "blog/walkthroughs/" }}" title="Walkthroughs" aria-label="Walkthroughs" {{ if $isWalkthroughsActive }}class="current" aria-current="page"{{ end }}>
+        Walkthroughs
+      </a>
+    </li>
+    <li>
       <a href="{{ relURL "search/" }}" title="Search" aria-label="Search" {{ if $isSearchActive }}class="current" aria-current="page"{{ end }}>
         Search
       </a>
     </li>
     {{ if and (not .Site.Params.hideRSSLink) .IsHome }}
-    <li>
+    <li class="header-rss-link">
       <a href="{{ .CurrentSection.RelPermalink }}index.xml" title="RSS feed" aria-label="RSS feed">RSS</a>
     </li>
     {{ end }}

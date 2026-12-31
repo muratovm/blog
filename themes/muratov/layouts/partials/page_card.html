@@ -43,5 +43,8 @@
     <h3 class="page-card-title"><a href="{{ $page.RelPermalink }}">
       {{ $page.Title }}
     </a></h3>
+    {{ with $page.Description }}
+      <p class="page-card-description">{{ . }}</p>
+    {{ end }}
   </div>
 </div>

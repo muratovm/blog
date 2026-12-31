@@ -6,7 +6,8 @@ description = "One-line summary: thesis + why it matters."
 slug = '{{ path.Base .File.Dir }}'
 tags = []
 categories = []
-image = "default.png"
+# Optional banner: set a filename, or leave empty for no article banner.
+image = ""
 layout = "blog-post"
 toc = true
 draft = true

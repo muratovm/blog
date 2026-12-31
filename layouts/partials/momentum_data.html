@@ -2,21 +2,18 @@
 {{- $blogPosts = where $blogPosts "Draft" false -}}
 {{- $storyPosts := slice -}}
 {{- $artifactPosts := slice -}}
+{{- $walkthroughPosts := slice -}}
 {{- range $blogPosts -}}
-  {{- $path := lower .File.Path -}}
-  {{- $kind := lower (default "" .Params.type) -}}
-  {{- if or (eq $kind "story") (in $path "blog/stories/") -}}
+  {{- $lane := partial "content_lane.html" . -}}
+  {{- if eq $lane "story" -}}
     {{- $storyPosts = $storyPosts | append . -}}
-  {{- else if or (eq $kind "artifact") (in $path "blog/artifacts/") -}}
-    {{- $artifactPosts = $artifactPosts | append . -}}
+  {{- else if eq $lane "walkthrough" -}}
+    {{- $walkthroughPosts = $walkthroughPosts | append . -}}
   {{- else -}}
     {{- $artifactPosts = $artifactPosts | append . -}}
   {{- end -}}
 {{- end -}}
-{{- $storyPosts = sort $storyPosts "Date" "desc" -}}
-{{- $artifactPosts = sort $artifactPosts "Date" "desc" -}}
-{{- $allPosts := $storyPosts | append $artifactPosts -}}
-{{- $allPosts = sort $allPosts "Date" "desc" -}}
+{{- $allPosts := sort $blogPosts "Date" "desc" -}}
 {{- $weeks := int 8 -}}
 {{- $daysPerBucket := int 7 -}}
 {{- $weekStart := now.AddDate 0 0 (mul -1 $daysPerBucket) -}}
@@ -41,6 +38,7 @@
 {{- $trendInputs := slice
   (dict "key" "stories" "label" "Stories" "class" "story" "posts" $storyPosts)
   (dict "key" "artifacts" "label" "Artifacts" "class" "artifact" "posts" $artifactPosts)
+  (dict "key" "walkthroughs" "label" "Walkthroughs" "class" "walkthrough" "posts" $walkthroughPosts)
 -}}
 {{- $trends := slice -}}
 {{- range $trendInputs -}}
@@ -86,6 +84,7 @@
   "total_posts" (len $allPosts)
   "story_posts" (len $storyPosts)
   "artifact_posts" (len $artifactPosts)
+  "walkthrough_posts" (len $walkthroughPosts)
   "days_since_last_update" $daysSince
   "touched_7d" (len $editedWeek)
   "published_7d" (len $publishedWeek)

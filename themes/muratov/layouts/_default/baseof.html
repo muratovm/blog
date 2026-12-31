@@ -84,7 +84,7 @@
 {{ $isEditorialPage := .IsHome }}
 {{ $hasCompactHeader := partial "has_compact_header.html" . }}
 {{ $isBlogPost := and .IsPage (eq .Layout "blog-post") }}
-<body class="{{ if .Params.toc }}has-page-toc{{ end }} {{ if .IsPage }}is-article{{ end }} {{ if .IsHome }}has-home-stream{{ end }} {{ if $isEditorialPage }}editorial-page{{ end }} {{ if and $hasCompactHeader (not .IsHome) }}compact-header-page{{ end }}">
+<body class="{{ if $isBlogPost }}is-blog-post{{ end }} {{ if .IsPage }}is-article{{ end }} {{ if .IsHome }}has-home-stream{{ end }} {{ if $isEditorialPage }}editorial-page{{ end }} {{ if and $hasCompactHeader (not .IsHome) }}compact-header-page{{ end }}">
   {{ if .IsPage }}
   <div id="reading-progress" aria-hidden="true"></div>
   {{ end }}
@@ -123,15 +123,14 @@
   </section>
   {{ end }}
 
-  {{ if .Params.toc }}
-  <details class="page-toc" open>
-    <summary>Table of Contents</summary>
-    {{ .TableOfContents }}
-  </details>
-  {{ end }}
-
   <div class="page-main-shell">
     {{ if and (not $isEditorialPage) (not $isBlogPost) }}{{ partial "breadcrumbs.html" . }}{{ end }}
+    {{ if .Params.toc }}
+    <details class="page-toc">
+      <summary>On this page</summary>
+      {{ .TableOfContents }}
+    </details>
+    {{ end }}
     {{ block "main" . }}{{ end }}
   </div>
 

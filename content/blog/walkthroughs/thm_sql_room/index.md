@@ -1,12 +1,13 @@
 ---
-type: artifact
-artifact_type: guide
+type: walkthrough
+platform: thm
 title: TryHackMe - SQL
 description: Network Services 2 Room
 date: 2024-10-20
 lastmod: 2024-10-20
 slug: thm-sql-room
 aliases:
+  - /blog/artifacts/guides/thm-sql-room/
   - /blog/guides/thm-sql-room/
   - /blog/guides/security/tryhackme/thm-sql-room/
 categories:
@@ -23,7 +24,7 @@ draft: false
 image: mysql_exploitation.png
 layout: blog-post
 toc: true
-publish_section: artifacts
+publish_section: walkthroughs
 ---
 
 This is a `TryHackMe Room Writeup`

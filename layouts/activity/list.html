@@ -1,0 +1,40 @@
+{{ define "main" }}
+{{ $posts := where (where site.RegularPages "Section" "blog") "Draft" false }}
+{{ $records := slice }}
+{{ $firstYear := int (now.Format "2006") }}
+{{ range $posts }}
+  {{ $published := .PublishDate }}
+  {{ if $published.IsZero }}{{ $published = .Date }}{{ end }}
+  {{ $year := int ($published.Format "2006") }}
+  {{ if lt $year $firstYear }}{{ $firstYear = $year }}{{ end }}
+  {{ $records = $records | append (dict "page" . "published" $published "day" ($published.Format "2006-01-02") "year" $year "lane" (partial "content_lane.html" .)) }}
+{{ end }}
+<main class="publishing-activity" data-publishing-activity data-current-year="{{ now.Format "2006" }}" data-time-zone="America/Toronto">
+  <div class="publishing-toolbar">
+    <p><strong>{{ len $records }}</strong> articles across Stories, Artifacts, and Walkthroughs</p>
+    <label class="publishing-year-control" hidden>Period
+      <select data-publishing-year>
+        <option value="recent">Last 12 months</option>
+        {{ range seq (int (now.Format "2006")) -1 $firstYear }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+      </select>
+    </label>
+  </div>
+  <div class="publishing-filters" data-publishing-filters hidden role="group" aria-label="Content type">
+    <button type="button" data-publishing-lane="all" aria-pressed="true">All</button>
+    <button type="button" data-publishing-lane="story" aria-pressed="false">Stories</button>
+    <button type="button" data-publishing-lane="artifact" aria-pressed="false">Artifacts</button>
+    <button type="button" data-publishing-lane="walkthrough" aria-pressed="false">Walkthroughs</button>
+  </div>
+  <dl class="publishing-summary" data-publishing-summary hidden aria-label="Publishing summary"></dl>
+  {{ $today := time.AsTime (now.Format "2006-01-02") }}
+  {{ $recentEnd := $today.AddDate 0 0 1 }}
+  {{ $recentStart := $recentEnd.AddDate -1 0 0 }}
+  {{ $recentRecords := where (where $records "day" "ge" ($recentStart.Format "2006-01-02")) "day" "le" ($today.Format "2006-01-02") }}
+  {{ partial "publishing_year.html" (dict "year" "recent" "start" $recentStart "end" $recentEnd "records" $recentRecords) }}
+  {{ range seq (int (now.Format "2006")) -1 $firstYear }}
+    {{ partial "publishing_year.html" (dict "year" . "records" (where $records "year" .)) }}
+  {{ end }}
+  <p class="publishing-note">Counts use the article’s publish date (or its article date when no separate publish date is set). Drafts and future publications are excluded. Edits do not add activity.</p>
+</main>
+<script src="{{ "js/publishing-activity.js" | relURL }}" defer></script>
+{{ end }}

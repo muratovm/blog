@@ -6,7 +6,7 @@ description: Simple and effective tool call example
 feature_subtitle: A practical, end-to-end example
 feature_summary: A hands-on walkthrough of how to give language models access to external tools. We build a simple calculator tool, wire it up with function calling, and explore how to use it to solve math problems.
 date: 2026-07-11
-lastmod: 2026-09-25
+lastmod: 2026-11-17
 slug: calculator-tool-call
 aliases:
   - /blog/guides/calculator-tool-call/
@@ -29,11 +29,7 @@ A very simple problem with large language models, which frequently gets highligh
 
 There are many benchmarks for model performance on simple math problems, and their results are often disappointing. This isn't that surprising, given that their training is based on next token prediction, which isn't as well suited to number crunching as a calculator. Computers though, should be very good at number crunching. **If we could just hook up LLMs to a calculator, we could fix this problem.**
 
-### LLM Tool Calls
-
 If we can get the LLM to output something that *looks* like a function call, we can provide some parsing logic, actually execute the request deterministically, and provide the final answer back to the model. This way the model is only concerned with providing the right inputs, for which it can leverage its next token prediction, and then we can be certain that with the right inputs we will also be getting the right outputs. 
-
-### Calculator Example
 
 Let's write the simplest possible LLM tool call for a calculator. We can use Python for this.
 A similar example is also provided by OpenAI's [function calling](https://developers.openai.com/api/docs/guides/function-calling#function-tool-example) page.
@@ -143,11 +139,11 @@ print(response.output_text)
 print("============================================")
 ```
 
-> [!Important]
-> Step 1 in the above code defined what calling the calculate function would require:
-> 1. **Type:** function_call
-> 2. **Name:** calculate
-> 3. **Parameters:** first, second, sign
+
+Step 1 in the above code defined what calling the calculate function would require:
+1. **Type:** function_call
+2. **Name:** calculate
+3. **Parameters:** first, second, sign
 
 When the model registers that calculate would be useful it sends a response to us that looks like this:
 ```shell
@@ -183,8 +179,7 @@ Final output:
 ============================================
 ```
 
-> [!Summary]
-> By providing function calls to the model we can leverage our ability to execute functions reliably so long as the model is able to correctly identify when functions can be invoked and use the right arguments.
+By providing function calls to the model we can leverage our ability to execute functions reliably so long as the model is able to correctly identify when functions can be invoked and use the right arguments.
 
 
 ### Generating Testing Values
@@ -194,14 +189,6 @@ In order to test how well a model can predict random arithmetic operations we ha
 1. For a **linear** approach we pick a random magnitude from -5 to 5 as the exponent and a random value from -1 to 1 and we get a random value back of value × 10<sup>exp</sup>
 2. For a **gaussian** approach we use a normal distribution with a set standard deviation. This ensures that our values are a bit closer to what we would consider normal, from around 100 to 0.001 with a low chance of outliers.
 
-Both distributions can be seen visualized below for 100 distinct values.
-
-{{< img src="value_distribution.png" width="800" height="400">}}
-
-We can also heatmap the values into a 2D grid to see where the values are concentrated. The heatmaps show the values for both the linear and gaussian distributions.
-
-{{< img src="distribution_heatmaps.png" width="800" height="400">}}
-
 {{< row >}}
 {{< download src="log_distribution.py" >}}
 {{< download src="plot_log_chart.py" >}}
@@ -210,7 +197,7 @@ We can also heatmap the values into a 2D grid to see where the values are concen
 
 We'll use both of these distributions to generate random values for testing the model's ability to do simple math with and without tool calls. The next step is to run a series of tests using these generated values and compare the results.
 
-### Testing the Model without Tool Calls
+### Testing the Model with and without Tool Calls
 
 With the test data we have available we can pick two random values and a random operator and ask the model to calculate the result without using tool calls. We can then compare the model's output with the actual result of the operation and see how well it performs.
 
@@ -220,18 +207,10 @@ Here are the results for the linear distribution of input data using the `gpt4.1
 
 The mini model performed reasonably on its own, getting a 77.2% accuracy without any tool calling. However with tool calling this number shot up to 99.4% with the only errors coming from the model confusing a negative operator as belonging to the operator itself as well as the second number.
 
-We can also compare the tokens required, time taken and estimated cost for both approaches. 
-
-{{< img src="tool_call_analysis.png" width="800" height="400">}}
-
-Click on the images to open in a new tab to see the full detailed stats.
 The results are also temporarily available at this [**website**](https://arithmetic-model-test-results.kalatostack.chatgpt.site).
 
-### Summary
+Adding the calculator made a large difference in these tests. On the log-uniform questions, the pass rate went from **78.2%** to **99.8%**. On the log-Gaussian questions, **all 1,000** calculator-assisted answers passed. That improvement came with a second model request and roughly 7x to 8x the total tokens.
 
-Adding the calculator made a large difference in these tests. On the log-uniform questions, the pass rate went from **78.2%** to **99.8%**. On the log-Gaussian questions, **all** 1,000 calculator-assisted answers passed. That improvement came with a second model request and roughly 7x to 8x the total tokens.
-
-> [!Important]
-> Due to the small model used, in 2 instances the model changed the sign of an input before calling the calculator. Once that happened, the calculator had no way of knowing it was answering a different question.
+Due to the small model used, in 2 instances the model changed the sign of an input before calling the calculator. Once that happened, the calculator had no way of knowing it was answering a different question.
 
 These results are specific to this model, these generated questions, and the way I compared answers at their returned precision. They were enough to answer the question I started with: **a calculator tool call helped substantially, but it came at a cost of more time, tokens and money, without a 100% reliability guarantee.**

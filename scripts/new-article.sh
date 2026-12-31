@@ -12,11 +12,16 @@ fi
 lane="story"
 slug=""
 artifact_type=""
+platform=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     -t|--type|--lane)
       lane="${2:-}"
+      shift 2
+      ;;
+    -p|--platform)
+      platform="${2:-}"
       shift 2
       ;;
     -a|--artifact-type)
@@ -36,7 +41,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ -z "$slug" ]]; then
-  echo "Usage: npm run new:article -- [--type story|artifact] [--artifact-type build|guide|note] <slug>"
+  echo "Usage: npm run new:article -- [--type story|artifact|walkthrough] [--artifact-type build|guide|note] [--platform thm|htb] <slug>"
   echo "Example: npm run new:article -- my-story-slug"
   echo "Example: npm run new:article -- --type artifact --artifact-type build my-build-slug"
   exit 1
@@ -75,8 +80,19 @@ case "$lane" in
     esac
     target="content/blog/artifacts/${subdir}/${slug}/index.md"
     ;;
+  walkthrough|walkthroughs)
+    lane="walkthrough"
+    publish_section="walkthroughs"
+    ptype="walkthrough"
+    archetype_kind="walkthrough"
+    case "$platform" in
+      thm|htb) ;;
+      *) echo "Error: walkthroughs require --platform thm or htb."; exit 1 ;;
+    esac
+    target="content/blog/walkthroughs/${slug}/index.md"
+    ;;
   *)
-    echo "Error: unsupported type '${lane}'. Use story or artifact."
+    echo "Error: unsupported type '${lane}'. Use story, artifact, or walkthrough."
     exit 1
     ;;
 esac
@@ -90,7 +106,7 @@ hugo new --kind "$archetype_kind" "$target"
 
 # Inject metadata. Works for YAML and TOML front matter.
 tmp_file="$(mktemp)"
-awk -v ptype="$ptype" -v publish_section="$publish_section" -v artifact_type="$artifact_type" '
+awk -v ptype="$ptype" -v publish_section="$publish_section" -v artifact_type="$artifact_type" -v platform="$platform" '
   BEGIN {
     in_frontmatter = 0
     saw_type = 0
@@ -141,6 +157,11 @@ awk -v ptype="$ptype" -v publish_section="$publish_section" -v artifact_type="$a
       saw_publish_section = 1
       next
     }
+    if (platform != "" && $0 ~ /^[[:space:]]*platform[[:space:]]*[:=]/) {
+      if (delim == "---") print "platform: " platform
+      else print "platform = \"" platform "\""
+      next
+    }
     if (artifact_type != "" && $0 ~ /^[[:space:]]*artifact_type[[:space:]]*[:=]/) {
       if (delim == "---") print "artifact_type: " artifact_type
       else print "artifact_type = \"" artifact_type "\""
@@ -155,5 +176,5 @@ mv "$tmp_file" "$target"
 echo "Created ${target}"
 echo "Type: ${lane}${artifact_type:+ (${artifact_type})}"
 echo "Next: fill in title, description, tags, and write content."
-echo "Banner: place a post-specific image beside index.md and set image to its filename, or use a shared assets/banners image."
+echo "Banner (optional): leave image empty for no article banner, or place a post-specific image beside index.md and set image to its filename, or use a shared assets/banners image."
 echo "When ready to publish, run: npm run publish:article -- ${slug}"

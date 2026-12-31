@@ -11,7 +11,6 @@ required_fields=(
   description
   slug
   tags
-  image
   layout
   toc
   draft
@@ -85,7 +84,7 @@ if [[ ${#missing[@]} -gt 0 ]]; then
   exit 1
 fi
 
-image_ref="$(printf '%s\n' "$frontmatter" | sed -En 's/^[[:space:]]*image[[:space:]]*[:=][[:space:]]*"?([^"#]+)"?.*$/\1/p' | head -n 1 | tr -d "'" | xargs)"
+image_ref="$(printf '%s\n' "$frontmatter" | sed -En 's/^[[:space:]]*image[[:space:]]*[:=][[:space:]]*"?([^"#]*)"?.*$/\1/p' | head -n 1 | tr -d "'" | xargs)"
 if [[ -n "$image_ref" ]]; then
   if [[ "$image_ref" == /* ]]; then
     if [[ ! -f "static${image_ref}" ]]; then

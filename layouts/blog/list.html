@@ -2,22 +2,26 @@
   <content>
     {{ $isMainBlog := eq .RelPermalink (relURL "blog/") }}
     {{ $isStoriesSection := eq .RelPermalink (relURL "blog/stories/") }}
+    {{ $isWalkthroughsSection := eq .RelPermalink (relURL "blog/walkthroughs/") }}
     {{ $isArtifactsSection := eq .RelPermalink (relURL "blog/artifacts/") }}
     {{ $allBlogPosts := where site.RegularPages "Section" "blog" }}
     {{ $allBlogPosts = where $allBlogPosts "Draft" false }}
     {{ $stories := slice }}
     {{ $artifacts := slice }}
+    {{ $walkthroughs := slice }}
     {{ range $allBlogPosts }}
-      {{ $path := lower .File.Path }}
-      {{ $kind := lower (default "" .Params.kind) }}
-      {{ if or (eq $kind "story") (in $path "blog/stories/") }}
+      {{ $lane := partial "content_lane.html" . }}
+      {{ if eq $lane "story" }}
         {{ $stories = $stories | append . }}
+      {{ else if eq $lane "walkthrough" }}
+        {{ $walkthroughs = $walkthroughs | append . }}
       {{ else }}
         {{ $artifacts = $artifacts | append . }}
       {{ end }}
     {{ end }}
     {{ $stories = sort $stories "Date" "desc" }}
     {{ $artifacts = sort $artifacts "Date" "desc" }}
+    {{ $walkthroughs = sort $walkthroughs "Date" "desc" }}
     {{ if .Data.Singular }}
       <small class="list-filter-remove">
         <a href="{{ relURL "blog" }}">Remove filter</a>
@@ -33,6 +37,8 @@
       {{ $publishedPages = $stories }}
     {{ else if $isArtifactsSection }}
       {{ $publishedPages = $artifacts }}
+    {{ else if $isWalkthroughsSection }}
+      {{ $publishedPages = $walkthroughs }}
     {{ end }}
     {{ $total := len $publishedPages }}
     {{ if gt $total 0 }}
@@ -72,12 +78,25 @@
         </a>
         <a class="list-main-card" href="{{ "blog/artifacts/" | relURL }}">
           <strong><span class="list-main-icon" aria-hidden="true">▣</span> Artifacts</strong>
-          <span>Raw notes, experiments, and supporting material for future synthesis.</span>
+          <span>Things I make: builds, original guides, experiments, and working notes.</span>
           {{ if ne $artifactsLatest "" }}<small class="list-main-card-meta">Latest: {{ $artifactsLatest }}</small>{{ end }}
           <em>{{ len $artifacts }} {{ if eq (len $artifacts) 1 }}post{{ else }}posts{{ end }}</em>
           {{ if ne $artifactsExampleTitle "" }}<small class="list-main-card-example">Latest: <span>{{ $artifactsExampleTitle }}</span></small>{{ end }}
         </a>
+        <a class="list-main-card" href="{{ "blog/walkthroughs/" | relURL }}">
+          <strong><span class="list-main-icon" aria-hidden="true">➥</span> Walkthroughs</strong>
+          <span>My solutions to labs and challenges created by others, including TryHackMe and Hack The Box.</span>
+          {{ with $walkthroughs }}
+            {{ $latest := index . 0 }}
+            <small class="list-main-card-meta">Latest: {{ $latest.Date.Format "Jan 2, 2006" }}</small>
+          {{ end }}
+          <em>{{ len $walkthroughs }} {{ if eq (len $walkthroughs) 1 }}post{{ else }}posts{{ end }}</em>
+          {{ with $walkthroughs }}<small class="list-main-card-example">Latest: <span>{{ (index . 0).Title }}</span></small>{{ end }}
+        </a>
       </div>
+      <nav class="list-link-buttons" aria-label="Publishing activity">
+        <a class="list-link-button" href="{{ "activity/" | relURL }}"><span class="list-link-button-title">▦ Publishing activity</span><span class="list-link-button-count">Calendar &amp; article history</span></a>
+      </nav>
       {{ $categoryCount := len site.Taxonomies.categories }}
       {{ if gt $categoryCount 0 }}
         <nav class="list-link-buttons" aria-label="Browse blog content">
@@ -107,11 +126,6 @@
 
     {{ if not $isMainBlog }}
       {{ $listPages := $paginator.Pages }}
-      {{ if $isStoriesSection }}
-        {{ $listPages = $stories }}
-      {{ else if $isArtifactsSection }}
-        {{ $listPages = $artifacts }}
-      {{ end }}
       {{ if $isArtifactsSection }}
         {{ $buildCount := 0 }}
         {{ $guideCount := 0 }}

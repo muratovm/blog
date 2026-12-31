@@ -27,7 +27,6 @@ required_fields_published=(
   description
   slug
   tags
-  image
   layout
   toc
   draft
@@ -95,6 +94,23 @@ while IFS= read -r file; do
       echo "ERROR ${file}: publish_section must be 'stories' for content/blog/stories."
       errors=$((errors + 1))
     fi
+  elif [[ "$file" == content/blog/walkthroughs/* ]]; then
+    if [[ "$type_value" != "walkthrough" ]]; then
+      echo "ERROR ${file}: type must be 'walkthrough' for content/blog/walkthroughs."
+      errors=$((errors + 1))
+    fi
+    if [[ -n "$publish_section_value" && "$publish_section_value" != "walkthroughs" ]]; then
+      echo "ERROR ${file}: publish_section must be 'walkthroughs' for content/blog/walkthroughs."
+      errors=$((errors + 1))
+    fi
+    if ! matches_pattern "^[[:space:]]*platform[[:space:]]*[:=][[:space:]]*[\"']?(thm|htb)[\"']?([[:space:]#]|$)"; then
+      echo "ERROR ${file}: walkthrough platform must be 'thm' or 'htb'."
+      errors=$((errors + 1))
+    fi
+    if matches_pattern '^[[:space:]]*artifact_type[[:space:]]*[:=]'; then
+      echo "ERROR ${file}: walkthroughs must not have artifact_type."
+      errors=$((errors + 1))
+    fi
   elif [[ "$file" == content/blog/artifacts/* ]]; then
     if [[ "$type_value" != "artifact" ]]; then
       echo "ERROR ${file}: type must be 'artifact' for content/blog/artifacts."
@@ -139,14 +155,14 @@ while IFS= read -r file; do
     errors=$((errors + 1))
   fi
 
-  # Banner check — required for published posts; warn only for drafts using default.png
+  # Validate a banner only when one is specified.
   if [[ "$finder_cmd" == "rg" ]]; then
     image_line="$(printf '%s\n' "$frontmatter" | rg -m1 '^[[:space:]]*image[[:space:]]*[:=]' || true)"
   else
     image_line="$(printf '%s\n' "$frontmatter" | grep -Em1 '^[[:space:]]*image[[:space:]]*[:=]' || true)"
   fi
   if [[ -n "$image_line" ]]; then
-    image_file="$(printf '%s\n' "$image_line" | sed -E 's/^[[:space:]]*image[[:space:]]*[:=][[:space:]]*"?([^"#]+)"?.*$/\1/' | tr -d "'" | xargs)"
+    image_file="$(printf '%s\n' "$image_line" | sed -E 's/^[[:space:]]*image[[:space:]]*[:=][[:space:]]*"?([^"#]*)"?.*$/\1/' | tr -d "'" | xargs)"
     if [[ -n "$image_file" && "$image_file" != "default.png" ]]; then
       file_dir="$(dirname "$file")"
       local_banner="${file_dir}/${image_file}"

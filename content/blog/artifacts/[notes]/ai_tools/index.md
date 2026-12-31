@@ -13,7 +13,7 @@ categories:
 tags:
   - chatgpt
   - copilot
-draft: false
+draft: true
 image: tools.png
 layout: blog-post
 toc: true

@@ -1,0 +1,10 @@
+{{- /* Shared classification for lists, counts, and machine-readable content. */ -}}
+{{- $lane := "artifact" -}}
+{{- $path := lower .File.Path -}}
+{{- $type := lower (default "" .Params.type) -}}
+{{- if or (eq $type "walkthrough") (hasPrefix $path "blog/walkthroughs/") -}}
+  {{- $lane = "walkthrough" -}}
+{{- else if or (eq $type "story") (hasPrefix $path "blog/stories/") -}}
+  {{- $lane = "story" -}}
+{{- end -}}
+{{- return $lane -}}

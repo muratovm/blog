@@ -1,0 +1,74 @@
+{{ $year := .year }}
+{{ $records := sort .records "published" "desc" }}
+{{ $start := time.AsTime "2000-01-01" }}
+{{ if eq $year "recent" }}{{ $start = .start }}{{ else }}{{ $start = time.AsTime (printf "%d-01-01" $year) }}{{ end }}
+{{ $end := $start.AddDate 1 0 0 }}
+{{ if eq $year "recent" }}{{ $end = .end }}{{ end }}
+{{ $period := printf "in %v" $year }}
+{{ if eq $year "recent" }}{{ $period = "in the last 12 months" }}{{ end }}
+{{ $prefix := "published-" }}
+{{ if eq $year "recent" }}{{ $prefix = "published-recent-" }}{{ end }}
+{{ $days := int (div ($end.Sub $start).Hours 24) }}
+{{ $offset := int $start.Weekday }}
+{{ $weeks := int (math.Ceil (div (float (add $days $offset)) 7.0)) }}
+{{ $byDay := dict }}
+{{ range $records }}
+  {{ $items := default (slice) (index $byDay .day) }}
+  {{ $byDay = merge $byDay (dict .day ($items | append .)) }}
+{{ end }}
+<section class="publishing-year" id="publishing-{{ $year }}" data-publishing-year-panel="{{ $year }}" data-period-label="{{ $period }}" aria-labelledby="publishing-heading-{{ $year }}">
+  <h2 id="publishing-heading-{{ $year }}">{{ len $records }} {{ if eq (len $records) 1 }}article{{ else }}articles{{ end }} published {{ $period }}</h2>
+  <p class="publishing-note">{{ $start.Format "January 2, 2006" }} – {{ ($end.AddDate 0 0 -1).Format "January 2, 2006" }}</p>
+  <div class="publishing-scroll" role="region" aria-label="{{ $year }} publishing calendar; scroll horizontally on small screens" tabindex="0">
+    <div class="publishing-calendar" style="--publishing-weeks: {{ $weeks }}">
+      <div class="publishing-months" aria-hidden="true">
+        {{ range seq 0 (sub $days 1) }}
+          {{ $month := $start.AddDate 0 0 . }}
+          {{ if eq $month.Day 1 }}
+            {{ $column := add 1 (int (div (add . $offset) 7)) }}
+            <span style="grid-column: {{ $column }}">{{ $month.Format "Jan" }}</span>
+          {{ end }}
+        {{ end }}
+      </div>
+      <div class="publishing-weekdays" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+      <div class="publishing-cells" aria-label="Daily publication counts">
+        {{ if gt $offset 0 }}{{ range seq $offset }}<span class="publishing-day publishing-padding" aria-hidden="true"></span>{{ end }}{{ end }}
+        {{ range seq 0 (sub $days 1) }}
+          {{ $date := $start.AddDate 0 0 . }}
+          {{ $key := $date.Format "2006-01-02" }}
+          {{ $items := default (slice) (index $byDay $key) }}
+          {{ $count := len $items }}
+          {{ $label := printf "%s: %d articles published" ($date.Format "January 2, 2006") $count }}
+          {{ if eq $count 1 }}{{ $label = printf "%s: 1 article published" ($date.Format "January 2, 2006") }}{{ end }}
+          {{ $level := math.Min 4 $count }}
+          {{ if gt $count 0 }}
+            <a class="publishing-day" data-level="{{ $level }}" data-date="{{ $key }}" data-day-label="{{ $label }}" href="#{{ $prefix }}{{ $key }}" title="{{ $label }}" aria-label="{{ $label }}"></a>
+          {{ else }}
+            <span class="publishing-day{{ if gt $key (now.Format "2006-01-02") }} publishing-future{{ end }}" data-date="{{ $key }}" data-level="0" data-day-label="{{ if gt $key (now.Format "2006-01-02") }}{{ $date.Format "January 2, 2006" }}: future date{{ else }}{{ $label }}{{ end }}" title="{{ $label }}"></span>
+          {{ end }}
+        {{ end }}
+      </div>
+    </div>
+  </div>
+  <p class="publishing-scroll-hint">Swipe the calendar to see the rest of the year.</p>
+  <div class="publishing-calendar-footer">
+    <p data-publishing-day-status role="status">{{ len $byDay }} {{ if eq (len $byDay) 1 }}publishing day{{ else }}publishing days{{ end }} {{ $period }}</p>
+    <div class="publishing-legend" aria-label="Color scale: 0, 1, 2, 3, 4 or more articles"><span>0</span>{{ range seq 0 4 }}<span class="publishing-day" data-level="{{ . }}" title="{{ . }}{{ if eq . 4 }}+{{ end }} articles" aria-hidden="true"></span>{{ end }}<span>4+</span></div>
+  </div>
+  <div class="publishing-articles">
+    {{ $keys := slice }}
+    {{ range $key, $items := $byDay }}{{ $keys = $keys | append $key }}{{ end }}
+    {{ range sort $keys "value" "desc" }}
+      {{ $key := . }}
+      <section class="publishing-date-group" id="{{ $prefix }}{{ $key }}" data-published-date="{{ $key }}" tabindex="-1">
+        <h3><time datetime="{{ $key }}">{{ (time.AsTime $key).Format "January 2, 2006" }}</time></h3>
+        <ul>
+          {{ range index $byDay $key }}
+            <li data-content-lane="{{ .lane }}"><div><a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a>{{ with .page.Description }}<p>{{ . }}</p>{{ end }}</div><span class="publishing-lane">{{ .lane | title }}</span></li>
+          {{ end }}
+        </ul>
+      </section>
+    {{ end }}
+    <p data-publishing-empty{{ if gt (len $records) 0 }} hidden{{ end }}>No articles published {{ $period }}.</p>
+  </div>
+</section>

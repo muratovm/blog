@@ -96,7 +96,7 @@ while IFS= read -r file; do
   )"
 
   if [[ -n "$frontmatter" ]]; then
-    image_ref="$(printf '%s\n' "$frontmatter" | sed -En 's/^[[:space:]]*image[[:space:]]*[:=][[:space:]]*"?([^"#]+)"?.*$/\1/p' | head -n 1 | tr -d "'" | xargs)"
+    image_ref="$(printf '%s\n' "$frontmatter" | sed -En 's/^[[:space:]]*image[[:space:]]*[:=][[:space:]]*"?([^"#]*)"?.*$/\1/p' | head -n 1 | tr -d "'" | xargs)"
     if [[ -n "$image_ref" ]]; then
       if [[ "$image_ref" == /* ]]; then
         check_path_ref "$file" "$image_ref" "front matter image"

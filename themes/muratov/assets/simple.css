@@ -145,49 +145,6 @@ body>* {
   grid-column: 2;
 }
 
-@media (min-width: 1200px) {
-  .page-toc {
-    grid-column: 3;
-    grid-row: 3;
-    /*follow the scrolling of the page */
-    position: sticky;
-    top: var(--page-toc-top-offset, 0.9rem);
-    z-index: 1;
-    height: fit-content;
-  }
-}
-
-@media (min-width: 1200px) {
-  body.has-page-toc {
-    grid-template-columns: 1fr minmax(0, 50rem) minmax(15rem, 20rem) 1fr;
-    column-gap: 1.5rem;
-  }
-
-  body.has-page-toc>* {
-    grid-column: 2;
-  }
-
-  body.has-page-toc>header,
-  body.has-page-toc>footer {
-    grid-column: 1 / -1;
-  }
-
-  body.has-page-toc>.article-top {
-    grid-column: 2;
-    grid-row: 2;
-  }
-
-  body.has-page-toc>.page-main-shell {
-    grid-column: 2;
-    grid-row: 3;
-  }
-
-  body.has-page-toc>.page-toc {
-    grid-column: 3;
-    grid-row: 2 / span 2;
-  }
-}
-
 /* Make the header bg full width, but the content inline with body */
 body>header {
   background-color: var(--accent-bg);
@@ -764,6 +721,10 @@ samp {
   color: var(--code);
 }
 
+code {
+  font-size: inherit;
+}
+
 kbd {
   color: var(--preformatted);
   border: 1px solid var(--preformatted);
@@ -785,7 +746,6 @@ pre code {
   background: none;
   margin: 0;
   padding: 0;
-  font-size: 13px;
 }
 
 /* Progress bars */

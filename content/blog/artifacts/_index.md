@@ -1,7 +1,7 @@
 ---
 type: artifact
 title: "Artifacts"
-description: "Raw notes, experiments, and working material captured for later synthesis."
+description: "Things I make: builds, original guides, experiments, and working notes."
 aliases:
   - "/artifacts/"
 sitemap:

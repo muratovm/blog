@@ -1,12 +1,13 @@
 ---
-type: artifact
-artifact_type: guide
+type: walkthrough
+platform: thm
 title: TryHackMe - NFS
 description: Network Services 2 Room
 date: 2024-10-12
 lastmod: 2024-10-12
 slug: thm-nfs-room
 aliases:
+  - /blog/artifacts/guides/thm-nfs-room/
   - /blog/guides/thm-nfs-room/
   - /blog/guides/security/tryhackme/thm-nfs-room/
 categories:
@@ -24,7 +25,7 @@ draft: false
 image: nfs_exploitation.png
 layout: blog-post
 toc: true
-publish_section: artifacts
+publish_section: walkthroughs
 ---
 
 This is a `TryHackMe Room Writeup`

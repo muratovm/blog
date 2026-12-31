@@ -34,6 +34,7 @@
   "scripts": {
     "new:article": "./scripts/new-article.sh",
     "new:story": "./scripts/new-article.sh --type story",
+    "new:walkthrough": "./scripts/new-article.sh --type walkthrough",
     "new:artifact": "./scripts/new-article.sh --type artifact",
     "publish:article": "./scripts/publish-article.sh",
     "check:posts": "./scripts/validate-posts.sh",
