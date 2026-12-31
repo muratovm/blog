@@ -1,0 +1,7 @@
+{{- /* Inlines an SVG stored beside the page, so it can use the theme's light and dark colours. */ -}}
+{{- $src := .Get "src" -}}
+{{- with .Page.Resources.Get $src -}}
+<figure class="inline-svg">{{ .Content | safeHTML }}</figure>
+{{- else -}}
+{{- errorf "inline-svg: %q not found beside %s" $src .Page.File.Path -}}
+{{- end -}}

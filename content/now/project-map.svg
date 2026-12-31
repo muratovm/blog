@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1090" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">How my projects connect</title>
+<desc id="map-desc">Two groups feed this blog. In the threat intel group, Intel Sourcerer picks reports, OpenCTI stores them, the report extractor pulls out claims, TTP Workbench scores the extractor and Orbit is where claims get reviewed. In the MCP testing group, mcp-sentinel tests an existing MCP server. Only the two-way link between OpenCTI and the report extractor works today. The other links are planned.</desc>
+<defs><marker id="map-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<path class="link" d="M20 28 H80"/><text x="92" y="36">works today</text>
+<path class="link planned" d="M260 28 H320"/><text x="332" y="36">planned</text>
+<path class="link" d="M480 18 h36 v20 h-36 z" style="stroke:var(--accent);stroke-width:5"/><text x="530" y="36">focus now</text>
+<rect class="hub-panel" x="6" y="66" width="708" height="600" rx="18"/>
+<text class="hub" x="35" y="108">Threat intel</text>
+<rect class="hub-panel" x="6" y="890" width="708" height="190" rx="18"/>
+<text class="hub" x="35" y="1056">MCP testing</text>
+<g marker-end="url(#map-arrow)">
+<path class="link planned" d="M325 180 H391"/>
+<path class="link" d="M500 230 V316"/>
+<path class="link" d="M580 320 V234"/>
+<path class="link planned" d="M325 370 H391"/>
+<path class="link planned" d="M540 420 V506"/>
+<path class="link planned" d="M685 560 C712 520 712 220 689 184"/>
+<path class="link planned" d="M180 420 C180 600 290 600 290 722"/>
+<path class="link planned" d="M540 610 C540 675 430 660 430 722"/>
+<path class="link planned" d="M180 916 C180 870 290 885 290 830"/>
+<path class="link planned" d="M325 966 H391"/>
+</g>
+<text x="488" y="283" text-anchor="end">reports</text><text x="592" y="283">claims</text>
+<g text-anchor="middle">
+<rect class="box" x="35" y="130" width="290" height="100" rx="12"/><text class="name" x="180" y="172">Intel Sourcerer</text><text x="180" y="206">picks reports</text>
+<rect class="box" x="395" y="130" width="290" height="100" rx="12"/><text class="name" x="540" y="172">OpenCTI</text><text x="540" y="206">stores the intel</text>
+<rect class="box" x="35" y="320" width="290" height="100" rx="12"/><text class="name" x="180" y="362">TTP Workbench</text><text x="180" y="396">scores the extractor</text>
+<rect class="box focus" x="395" y="320" width="290" height="100" rx="12"/><text class="name" x="540" y="362">Report extractor</text><text x="540" y="396">pulls out claims</text>
+<rect class="box" x="395" y="510" width="290" height="100" rx="12"/><text class="name" x="540" y="552">Orbit</text><text x="540" y="586">where I review claims</text>
+<rect class="box" x="215" y="726" width="290" height="100" rx="12"/><text class="name" x="360" y="768">This blog</text><text x="360" y="802">what I found out</text>
+<rect class="box focus" x="35" y="916" width="290" height="100" rx="12"/><text class="name" x="180" y="958">mcp-sentinel</text><text x="180" y="992">my testing library</text>
+<rect class="box" x="395" y="916" width="290" height="100" rx="12"/><text class="name" x="540" y="958">An MCP server</text><text x="540" y="992">built by others</text>
+</g>
+</svg>

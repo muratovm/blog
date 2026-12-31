@@ -1,0 +1,13 @@
+.now-page h2 { font-size: 1.5rem; margin: 2.5rem 0 0; }
+.now-page h3 { font-size: 1.05rem; margin: 1.25rem 0 0.4rem; color: var(--text-light); }
+.now-page .inline-svg { margin: 2rem auto; max-width: 540px; }
+.now-page .inline-svg svg { display: block; width: 100%; height: auto; font-family: var(--sans-font); }
+.now-page svg text { fill: var(--text); font-size: 23px; }
+.now-page svg .name { font-size: 27px; font-weight: 700; }
+.now-page svg .hub { font-size: 27px; font-weight: 700; fill: var(--accent); }
+.now-page svg .hub-panel { fill: var(--accent-bg); stroke: var(--border); stroke-opacity: 0.45; stroke-width: 2; }
+.now-page svg .box { fill: var(--bg); stroke: var(--border); stroke-width: 2.5; }
+.now-page svg .box.focus { stroke: var(--accent); stroke-width: 5; }
+.now-page svg .link { fill: none; stroke: var(--text-light); stroke-width: 3.5; }
+.now-page svg .planned { stroke-dasharray: 9 8; }
+.now-page svg .arrow { fill: var(--text-light); }
